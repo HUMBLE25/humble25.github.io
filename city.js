@@ -3,10 +3,6 @@ const root=$('#town'), canvas=$('canvas'), bg=document.createElement('canvas')
 let ctx, W,H,ground,small,night,manual=false,paused=false,t=0,prev=0
 const user='https://github.com/HUMBLE25'
 const raw='https://raw.githubusercontent.com/HUMBLE25/HUMBLE25/main/assets/'
-const projects=[
- ['FocusOn','Java','우선순위를 정하고 목표를 관리하면서 지금 가장 중요한 일에 집중하도록 돕는 서비스입니다.','FocusOn'],
- ['Brick City','JavaScript · Canvas','장풍이가 산책하는 브릭 도시입니다. 매일 GitHub 기여 기록에 따라 뒷줄의 건물 높이가 달라집니다.','humble25.github.io'],
- ['ZIP Parser','Python','ZIP 파일 내부 구조를 이해하기 위해 만든 파서입니다. 압축 파일을 구성하는 데이터를 살펴볼 수 있습니다.','ZIP_file_parser']]
 const tools=['Rust','Python','TypeScript','React','Docker','PostgreSQL']
 const detail=['메모리 안전성과 성능을 함께 다루는 시스템 프로그래밍 언어','데이터 분석과 자동화에 사용하는 프로그래밍 언어','JavaScript에 정적 타입을 더한 언어','컴포넌트로 사용자 인터페이스를 만드는 라이브러리','애플리케이션과 실행 환경을 컨테이너로 패키징하는 도구','트랜잭션과 복잡한 쿼리를 지원하는 관계형 데이터베이스']
 const links=['rust-lang.org','python.org','typescriptlang.org','react.dev','docker.com','postgresql.org']
@@ -26,9 +22,9 @@ dialog.onclick=e=>{if(e.target===dialog&&e.target.getBoundingClientRect().top>e.
 function button(parent,content,click){
  let b=document.createElement('button');b.innerHTML=content;b.onclick=click;$(parent).append(b);return b
 }
-let pins=projects.map(([title,lang,desc,path],i)=>button('#projects','<i>0'+(i+1)+'</i> '+title+' ↗',()=>show('PROJECT 0'+(i+1)+' / '+lang,title,desc,null,user+'/'+path,'저장소 보기')))
+const pins=[...document.querySelectorAll('#buildings a')]
 tools.forEach((n,i)=>button('#stack','<img alt="" src="img/'+n+'.png">'+n,()=>show('TOOLBOX / 0'+(i+1),n,detail[i]+'입니다.','img/'+n+'.png','https://'+links[i],'공식 사이트')))
-$('#dog').onclick=()=>show('BRICK CITY / GUIDE','장풍이','도시를 산책하는 장풍이예요. 번호가 붙은 건물을 눌러 프로젝트를 구경해 보세요.','img/dog.jpg')
+$('#dog').onclick=()=>show('BRICK CITY / GUIDE','장풍이','도시를 산책하는 장풍이예요. 가운데 민트색 간판이 달린 건물을 누르면 RUTILE 홈페이지가 열려요.','img/dog.jpg')
 let data=await (await fetch('fallback.json')).json()
 function status(){
  $('#stats').textContent=data.total.toLocaleString('en-US')+' CONTRIBUTIONS ↗'
@@ -69,12 +65,11 @@ function building(x,y,w,c,trim,cols,idx=-1){
  if(idx>=0){
  let b=pins[idx],cx=x+w/2+6
  b.style.left=cx/W*100+'%';b.style.top=(y-36)/H*100+'%'
- b.setAttribute('aria-label',projects[idx][0]+' 프로젝트')
  b.area=[x,y-18,x+w+16,bottom]
  let sy=y+41
  brick(x+8,sy,w-16,40,'#152646',0,4)
  ctx.fillStyle=['#ffb637','#62f4d8','#ffe489'][idx];ctx.font='bold 24px monospace';ctx.textAlign='center'
- ctx.fillText(['✓','</>','.zip'][idx],x+w/2,sy+28)
+ if(idx===2){for(let j=0;j<4;j++)brick(x+w/2-28+j*15,sy+33-6*(j+1),11,6*(j+1),'#ffca48',1,4)}else ctx.fillText(idx?'RUTILE':'</>',x+w/2,sy+28)
  for(let k=0;k<cols;k++)brick(x+k*w/cols,bottom-35,w/cols,13,k%2?'#fff1cf':trim,0,11)
  }
 }
@@ -131,7 +126,7 @@ function paint(){
  let centers=small?[.17,.49,.81]:[.216,.49,.738]
  centers.forEach((f,i)=>{
  let w=small?158:[142,168,140][i],y=ground-[286,239,309][i]
- building(W*f-w/2-6,y,w,['#e85843','#236ab0','#684dbe'][i],['#ffc039','#62ebe0','#ff93b5'][i],6,i)
+ building(W*f-w/2-6,y,w,['#e85843','#127c88','#684dbe'][i],['#ffc039','#62ebe0','#ff93b5'][i],6,i)
  })
  for(let i=0;i<14;i++){let x=i*W/13;if(centers.every(f=>Math.abs(f*W-x)>80))tree(x,ground-63,.76+.46*rng(i))}
  rect(0,ground-80,W,47,'#33486e')
@@ -202,13 +197,12 @@ window.onresize=refresh
 status();clock();setInterval(clock,15000);requestAnimationFrame(draw)
 async function sync(){
  try{
- let result=await fetch(raw+'city.json',{cache:'no-store'})
+ let result=await fetch(raw+'city.json?hour='+Math.floor(Date.now()/3600000),{cache:'no-store'})
  if(!result.ok)return
  let next=await result.json()
- if(next.date>=data.date&&next.weeks.reduce((a,b)=>a+b,0)===next.total){
- data=next;status();refresh();$('.map').src=raw+'contributions.svg?date='+data.date
+ if((next.date>data.date||next.date===data.date&&next.total>=data.total)&&next.weeks.reduce((a,b)=>a+b,0)===next.total){
+ data=next;status();refresh();$('.map').src=raw+'contributions.svg?date='+data.date+'-'+data.total
  }
  }catch{ /* Keep the bundled snapshot when GitHub is unreachable. */ }
 }
 sync();setInterval(sync,3600000)
-

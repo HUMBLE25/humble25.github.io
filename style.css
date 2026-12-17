@@ -24,12 +24,12 @@ canvas{width:100%;display:block}
 .intro span{display:inline-block;width:.55em;height:1em;background:currentColor;vertical-align:middle;margin-left:6px;animation:blink 1s steps(2) infinite}
 @keyframes blink{50%{opacity:0}}
 .paused span{animation-play-state:paused}
-#projects button{position:absolute;transform:translate(-50%,-100%);white-space:nowrap;font:bold clamp(12px,1.02vw,20px) monospace;color:white;background:#101e37;border:2px solid #ffffffb8;padding:.6em .85em;border-radius:9px;box-shadow:0 4px 0 #14274752;transition:background .18s,color .18s}
-#projects button:after{content:"";position:absolute;left:calc(50% - 6px);bottom:-8px;border:6px solid transparent;border-top:7px solid #101e37;border-bottom:0}
-#projects button:hover,#projects button:focus-visible{background:#ffc43b;color:#102039}
-#projects button:hover:after{border-top-color:#ffc43b}
-#projects button i{color:#67f1cd;font-style:normal}
-#projects button:hover i{color:inherit}
+#buildings a{position:absolute;transform:translate(-50%,-100%);white-space:nowrap;font:bold clamp(12px,1.02vw,20px) monospace;color:white;background:#101e37;border:2px solid #ffffffb8;padding:.6em .85em;border-radius:9px;box-shadow:0 4px 0 #14274752;transition:background .18s,color .18s}
+#buildings a:after{content:"";position:absolute;left:calc(50% - 6px);bottom:-8px;border:6px solid transparent;border-top:7px solid #101e37;border-bottom:0}
+#buildings a:hover,#buildings a:focus-visible{background:#ffc43b;color:#102039}
+#buildings a:hover:after{border-top-color:#ffc43b}
+#buildings a i{color:#67f1cd;font-style:normal}
+#buildings a:hover i{color:inherit}
 #dog{position:absolute;transform:translate(-50%,-50%);min-width:54px;min-height:52px}
 .panel{width:90%;max-width:1320px;margin:auto}
 .head{margin:34px 0 22px}
@@ -55,10 +55,12 @@ dialog a{display:inline-block;color:#142440;background:#ffc344;padding:12px 16px
 @media(max-width:740px){
  header{padding:10px 4%}.brand{font-size:17px;gap:7px}.brand img{width:34px}.tools{gap:5px;font-size:12px}.tools button,.github{padding:0 7px;min-width:33px;height:34px}time{display:none}
  .intro{top:6%}.intro h1{height:19vw}.intro b{font-size:11px}.intro strong{font-size:14px}.intro p{font-size:11px}
- #projects button{padding:6px;font-size:11px}
+ #buildings a{padding:6px;font-size:11px}
  #stack{grid-template-columns:repeat(3,1fr);gap:20px 4px}.head{margin:24px 0 12px}.head span,#stats,footer{font-size:11px}
  .map{margin-top:-5%}#stats{max-width:40%}footer{font-size:10px}
 }
-@media(min-width:741px) and (max-width:1049px){.intro h1{height:10vw}.intro p{font-size:11px}#projects button{font-size:11px}}
+@media(min-width:741px) and (max-width:1049px){.intro h1{height:10vw}.intro p{font-size:11px}#buildings a{font-size:11px}}
 @media(max-width:740px){#stats{font-size:10px;max-width:52%}.intro b{letter-spacing:.08em}}
-@media(max-width:360px){#projects button{font-size:10px;padding:4px}.head h2{font-size:16px}.intro{top:4%}.intro h1{height:21vw}}
+@media(max-width:360px){#buildings a{font-size:10px;padding:4px}.head h2{font-size:16px}.intro{top:4%}.intro h1{height:21vw}}
+
+#buildings a:nth-child(2){background:#65f0d5;color:#071934;border-color:white}#buildings a:nth-child(2) i{color:#104e59}#buildings a:nth-child(2)::after{border-top-color:#65f0d5}#buildings a:nth-child(2):hover{background:#ffcd44}#tools,#map{scroll-margin-top:22px}
