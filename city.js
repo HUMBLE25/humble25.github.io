@@ -23,7 +23,7 @@ function button(parent,content,click){
 }
 const pins=[...document.querySelectorAll('#buildings a')]
 tools.forEach((n,i)=>button('#stack','<img alt="" src="img/'+n+'.png">'+n,()=>show('TOOLBOX / 0'+(i+1),n,detail[i]+'입니다.','img/'+n+'.png','https://'+links[i],'공식 사이트')))
-$('#dog').onclick=()=>show('BRICK CITY / GUIDE','장풍이','도시를 산책하는 장풍이예요. 가운데 민트색 간판이 달린 건물을 누르면 RUTILE 홈페이지가 열려요.','img/dog.jpg')
+$('#dog').onclick=()=>show('HUMBLE25 / GUIDE','장풍이','강가에 앉아 물결을 구경하는 장풍이예요. 가운데 민트색 간판이 달린 건물을 누르면 RUTILE 홈페이지가 열려요.','img/dog.jpg')
 let data=await (await fetch('fallback.json')).json()
 function rect(x,y,w,h,c){ctx.fillStyle=c;ctx.fillRect(x,y,w,h)}
 function ellipse(x,y,w,h,c){ctx.beginPath();ctx.ellipse(x,y,w,h,0,0,Math.PI*2);ctx.fillStyle=c;ctx.fill()}
@@ -130,25 +130,44 @@ function paint(){
  for(let x=0;x<W;x+=78)brick(x,H-19,77,21,'#153952',4,14)
 }
 const letters=['1111111 0001000 0001000 0001000 1111111','1111110 0000001 0000001 0000001 1111110','1111111 0100000 0011000 0100000 1111111','1111111 1001001 1001001 1001001 0110110','1111111 0000001 0000001 0000001 0000001','1111111 1001001 1001001 1001001 1001001','1001111 1001001 1001001 1001001 1111001','1111001 1001001 1001001 1001001 1001111']
-function dog(x,y,k){
- let move=Math.sin(t*12),bob=Math.abs(move)*3
- ctx.save();ctx.translate(x,y);ctx.scale(k,k)
- ellipse(0,1,42,6,'#12203966')
- let fur='#1b2030',silver='#aaa499'
- for(let j=0;j<4;j++){
- let leg=(j%2?19:-22)+(j<2?-2:5)+(j===0||j===3?move:-move)*5
- brick(leg,-18-bob,9,16,fur,0,4);brick(leg,-6,10,6,silver,0,4)
+// Reuse the portrait as a head sprite. Key out its sky-blue backdrop once.
+const head=document.createElement('canvas')
+const face=$('.brand img')
+face.decode().then(()=>{
+ head.width=head.height=512
+ const c=head.getContext('2d')
+ c.drawImage(face,0,0,512,512)
+ const pixels=c.getImageData(0,0,512,512),p=pixels.data
+ for(let i=0;i<p.length;i+=4){
+  const blue=p[i+2]-p[i]
+  if(p[i+2]>115 && p[i+1]-p[i]>12)p[i+3]=255*Math.min(1,Math.max(0,(60-blue)/33))
  }
- ctx.translate(0,-bob)
- brick(-31,-39,58,24,fur,4,9)
- brick(-36,-45,9,18,fur,1,6);brick(-42,-50+move*3,10,11,fur,1,5)
- brick(13,-43,16,22,'#ec453a',0,6)
- brick(8,-68,38,37,fur,3,9)
- brick(3,-62,12,28,'#101725',1,6);brick(42,-61,10,26,'#111726',1,6)
- for(let i of [19,36]){rect(i,-59,7,3,silver);rect(i,-54,6,7,'#050611');rect(i+2,-54,3,3,'white')}
- brick(23,-44,18,12,'#94877e',0,3);rect(27,-45,11,6,'#0d1019');rect(30,-34,6,4,'#ff7d86')
- let heart=['0110110','1111111','1111111','0111110','0011100','0001000']
- heart.forEach((row,j)=>[...row].forEach((b,i)=>{if(b==='1')rect(18+i*3,-104+j*3+move*2,3,3,'#ff4560')}))
+ c.putImageData(pixels,0,0)
+ if(paused)draw(performance.now())
+}).catch(()=>{})
+function dog(x,y,k){
+ ctx.save()
+ ctx.translate(x,y);ctx.scale(k,k)
+ const fur='#191b24'
+ ellipse(0,0,37,5,'#12203966')
+ brick(-32,-16,60,15,fur,0,5)
+ brick(-24,-41,44,36,fur,0,6)
+ brick(-10,-32,17,18,'#d6c7b5',0,4)
+ for(const leg of [-19,6]){
+  brick(leg,-26,12,23,'#252631',0,4)
+  brick(leg-2,-7,15,7,'#c7b9a9',2,4)
+ }
+ brick(-23,-40,43,8,'#dc3431',0,5)
+ rect(-6,-33,12,7,'#ff5348');rect(-3,-26,6,3,'#ff5348')
+ // Pivot at the collar. The original portrait already leans clockwise.
+ const phase=t%9
+ const tilt=.38*Math.exp(-(((phase-2.3)/1.2)**4))-.26*Math.exp(-(((phase-6.5)/1.05)**4))
+ ctx.translate(0,-40)
+ ctx.rotate(tilt)
+ ctx.translate(0,-34+1.6*Math.sin(t*1.6))
+ ctx.rotate(-.38)
+ ctx.imageSmoothingEnabled=true
+ ctx.drawImage(head,-56,-52,112,112)
  ctx.restore()
 }
 function draw(now){
@@ -164,9 +183,9 @@ function draw(now){
  }
  rect(0,ground-40,W,6,'#1e2945')
  for(let i=0;i<18;i++)rect((i*W/18+t*35)%W,ground+19+i%5*8,22,3,i%4?'#84deeb':'#ffce64')
- let k=small?1.42:1,dx=((t*69+W*.63)%(W+160))-80
+ const k=small?1.18:1,dx=W*.67
  dog(dx,ground+3,k)
- Object.assign($('#dog').style,{left:dx/W*100+'%',top:(ground-40*k)/H*100+'%',width:100*k/W*100+'%',height:110*k/H*100+'%'})
+ Object.assign($('#dog').style,{left:dx/W*100+'%',top:(ground-55*k)/H*100+'%',width:118*k/W*100+'%',height:125*k/H*100+'%'})
  if(!paused)requestAnimationFrame(draw)
 }
 function refresh(){paint();if(paused)draw(performance.now())}
