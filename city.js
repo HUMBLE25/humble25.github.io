@@ -7,6 +7,8 @@ const detail=['메모리 안전성과 성능을 함께 다루는 시스템 프�
 const links=['rust-lang.org','python.org','typescriptlang.org','react.dev','docker.com','postgresql.org']
 const dialog=$('dialog')
 function show(tag,title,body,img,link,label){
+ $('#portrait').classList.toggle('full-dog',title==='장풍이')
+ $('#portrait').alt=title==='장풍이'?'강가에 앉은 레고 장풍이 전신':''
  $('#portrait').hidden=!img
  if(img)$('#portrait').src=img
  $('dialog small').textContent=tag
@@ -23,7 +25,11 @@ function button(parent,content,click){
 }
 const pins=[...document.querySelectorAll('#buildings a')]
 tools.forEach((n,i)=>button('#stack','<img alt="" src="img/'+n+'.png">'+n,()=>show('TOOLBOX / 0'+(i+1),n,detail[i]+'입니다.','img/'+n+'.png','https://'+links[i],'공식 사이트')))
-$('#dog').onclick=()=>show('HUMBLE25 / GUIDE','장풍이','강가에 앉아 물결을 구경하는 장풍이예요. 가운데 민트색 간판이 달린 건물을 누르면 RUTILE 홈페이지가 열려요.','img/dog.jpg')
+const dogButton=$('#dog'),speech=$('#speech')
+const lines=['안녕! 난 장풍이야.', '같이 강 구경할래?', '노란 기차 봤어?', '민트색 건물은 RUTILE이야!', '내 발도 브릭이야!', '또 놀러 와! 멍멍!']
+let portraitURL
+dogButton.disabled=true
+dogButton.onclick=()=>show('HUMBLE25 / GUIDE','장풍이','강가에 앉아 물결을 구경하는 장풍이예요. 가운데 민트색 간판이 달린 건물을 누르면 RUTILE 홈페이지가 열려요.',portraitURL)
 let data=await (await fetch('fallback.json')).json()
 function rect(x,y,w,h,c){ctx.fillStyle=c;ctx.fillRect(x,y,w,h)}
 function ellipse(x,y,w,h,c){ctx.beginPath();ctx.ellipse(x,y,w,h,0,0,Math.PI*2);ctx.fillStyle=c;ctx.fill()}
@@ -132,7 +138,7 @@ function paint(){
 const letters=['1111111 0001000 0001000 0001000 1111111','1111110 0000001 0000001 0000001 1111110','1111111 0100000 0011000 0100000 1111111','1111111 1001001 1001001 1001001 0110110','1111111 0000001 0000001 0000001 0000001','1111111 1001001 1001001 1001001 1001001','1001111 1001001 1001001 1001001 1111001','1111001 1001001 1001001 1001001 1001111']
 // Reuse the portrait as a head sprite. Key out its sky-blue backdrop once.
 const head=document.createElement('canvas')
-let dogReady=false
+const seated=document.createElement('canvas')
 const body=new Image()
 body.src='img/jangpung-body.webp'
 const face=$('.brand img')
@@ -146,26 +152,31 @@ Promise.all([face.decode(),body.decode()]).then(()=>{
   if(p[i+2]>115 && p[i+1]-p[i]>12)p[i+3]=255*Math.min(1,Math.max(0,(60-blue)/33))
  }
  c.putImageData(pixels,0,0)
- dogReady=true
+ // Compose once, so the riverbank and the dialog share the same pose.
+ seated.width=480
+ seated.height=600
+ const sprite=seated.getContext('2d')
+ sprite.setTransform(4,0,0,4,240,574)
+ sprite.imageSmoothingQuality='high'
+ sprite.drawImage(body,-43,-82,88,88)
+ sprite.translate(0,-96)
+ sprite.rotate(-.38) // Level the original tilted portrait.
+ sprite.drawImage(head,-56,-52,112,112)
+ portraitURL=seated.toDataURL('image/webp',.95)
+ dogButton.disabled=false
  if(paused)draw(performance.now())
 }).catch(()=>{})
 function dog(x,y,k){
- if(!dogReady)return
+ if(!portraitURL)return
  ctx.save()
  ctx.translate(x,y);ctx.scale(k,k)
  ellipse(0,-2,38,6,'#12203966')
  ctx.imageSmoothingEnabled=true
  ctx.imageSmoothingQuality='high'
- ctx.drawImage(body,-43,-82,88,88)
- // Pivot at the collar. The original portrait already leans clockwise.
- const phase=t%9
- const tilt=.38*Math.exp(-(((phase-2.3)/1.2)**4))-.26*Math.exp(-(((phase-6.5)/1.05)**4))
- ctx.translate(0,-59)
- ctx.rotate(tilt)
- ctx.translate(0,-37+1.6*Math.sin(t*1.6))
- ctx.rotate(-.38)
- ctx.drawImage(head,-56,-52,112,112)
+ ctx.drawImage(seated,-60,-143.5,120,150)
  ctx.restore()
+ const line=lines[Math.floor(t/5)%lines.length]
+ if(speech.textContent!==line)speech.textContent=line
 }
 function draw(now){
  if(!paused)t+=Math.min(.05,(now-prev)/1000)
@@ -182,7 +193,7 @@ function draw(now){
  for(let i=0;i<18;i++)rect((i*W/18+t*35)%W,ground+19+i%5*8,22,3,i%4?'#84deeb':'#ffce64')
  const k=small?1.18:1,dx=W*.67
  dog(dx,ground+3,k)
- Object.assign($('#dog').style,{left:dx/W*100+'%',top:(ground-67*k)/H*100+'%',width:118*k/W*100+'%',height:143*k/H*100+'%'})
+ Object.assign(dogButton.style,{left:dx/W*100+'%',top:(ground-67*k)/H*100+'%',width:118*k/W*100+'%',height:143*k/H*100+'%'})
  if(!paused)requestAnimationFrame(draw)
 }
 function refresh(){paint();if(paused)draw(performance.now())}
