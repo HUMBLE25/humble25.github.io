@@ -26,7 +26,7 @@ function button(parent,content,click){
 const pins=[...document.querySelectorAll('#buildings a')]
 tools.forEach((n,i)=>button('#stack','<img alt="" src="img/'+n+'.png">'+n,()=>show('TOOLBOX / 0'+(i+1),n,detail[i]+'입니다.','img/'+n+'.png','https://'+links[i],'공식 사이트')))
 const dogButton=$('#dog'),speech=$('#speech')
-const lines=['안녕! 난 장풍이야.', '같이 강 구경할래?', '노란 기차 봤어?', '민트색 건물은 RUTILE이야!', '내 발도 브릭이야!', '또 놀러 와! 멍멍!']
+const lines=['안녕!', '같이 강 구경할래?', '노란 기차 봤어?', '민트색 건물은 RUTILE이야!']
 let portraitURL
 dogButton.disabled=true
 dogButton.onclick=()=>show('HUMBLE25 / GUIDE','장풍이','강가에 앉아 물결을 구경하는 장풍이예요. 가운데 민트색 간판이 달린 건물을 누르면 RUTILE 홈페이지가 열려요.',portraitURL)
