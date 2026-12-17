@@ -1,0 +1,64 @@
+*{box-sizing:border-box}
+body{margin:0;background:#0c1526;color:#f4f7ff;font:16px "Segoe UI",sans-serif}
+button,a{color:inherit;font:inherit;cursor:pointer;text-decoration:none}
+button{border:0;background:none;padding:0}
+button:focus-visible,a:focus-visible{outline:3px solid #ffb529;outline-offset:3px}
+header,.tools,.brand,.head,footer{display:flex;align-items:center;justify-content:space-between}
+header{padding:12px 5%;background:#0c1526;position:relative;z-index:3}
+.brand{font-weight:900;font-size:22px;letter-spacing:-.7px;gap:12px}
+.brand img{width:42px;border-radius:50%}
+.tools{gap:10px;font:bold 14px monospace}
+.tools button,.github{border:1px solid #40516c;border-radius:9px;display:grid;place-items:center;height:38px;min-width:39px;padding:0 10px}
+.github{background:#ffbf36;color:#172139;border-color:#ffbf36;padding:0 16px}
+.tools button:hover,.github:hover{background:#dffbff;color:#142444}
+time{color:#a9c8ed;margin-right:10px}
+#town{position:relative;isolation:isolate;overflow:hidden;--ink:#14345e;color:var(--ink);background:#96dcff}
+#town.night{--ink:#f7faff;background:#111b38}
+canvas{width:100%;display:block}
+.intro{position:absolute;left:0;right:0;top:7%;text-align:center;pointer-events:none}
+.intro b,.intro p{font:bold clamp(12px,1.2vw,23px) monospace}
+.intro b{letter-spacing:.18em}
+.intro h1{color:transparent;margin:0;height:9vw;font-size:0}
+.intro strong{font-size:clamp(15px,1.65vw,30px)}
+.intro p{margin:.7em 0 0;font-weight:500}
+.intro span{display:inline-block;width:.55em;height:1em;background:currentColor;vertical-align:middle;margin-left:6px;animation:blink 1s steps(2) infinite}
+@keyframes blink{50%{opacity:0}}
+.paused span{animation-play-state:paused}
+#projects button{position:absolute;transform:translate(-50%,-100%);white-space:nowrap;font:bold clamp(12px,1.02vw,20px) monospace;color:white;background:#101e37;border:2px solid #ffffffb8;padding:.6em .85em;border-radius:9px;box-shadow:0 4px 0 #14274752;transition:background .18s,color .18s}
+#projects button:after{content:"";position:absolute;left:calc(50% - 6px);bottom:-8px;border:6px solid transparent;border-top:7px solid #101e37;border-bottom:0}
+#projects button:hover,#projects button:focus-visible{background:#ffc43b;color:#102039}
+#projects button:hover:after{border-top-color:#ffc43b}
+#projects button i{color:#67f1cd;font-style:normal}
+#projects button:hover i{color:inherit}
+#dog{position:absolute;transform:translate(-50%,-50%);min-width:54px;min-height:52px}
+.panel{width:90%;max-width:1320px;margin:auto}
+.head{margin:34px 0 22px}
+.head span,#stats,footer{font:bold 14px monospace;color:#98b6d9}
+h2{margin:0;font-size:clamp(20px,2vw,32px)}
+#stack{display:grid;grid-template-columns:repeat(6,1fr);gap:1vw;border-bottom:1px solid #2a3950;padding-bottom:32px}
+#stack img{display:block;width:80%;margin:0 auto 12px;transition:transform .25s}
+#stack button{font-weight:bold;font-size:clamp(14px,1.35vw,20px)}
+#stack button:hover img,#stack button:focus-visible img{transform:translateY(-8px) rotate(-6deg)}
+.map{display:block;width:100%;margin-top:-7%;clip-path:inset(31% 0 0)}
+#growth{color:#a9bbd5;line-height:1.7;font-size:14px}
+footer{border-top:1px solid #2a3950;margin-top:36px;padding:24px 0}
+footer a,#stats{color:#75e4ca}
+dialog{color:white;background:#12233e;border:1px solid #48607f;border-radius:18px;padding:38px;width:min(440px,92%);box-shadow:0 20px 80px #06132688}
+dialog::backdrop{background:#041025aa;backdrop-filter:blur(5px)}
+dialog small{color:#77efd2;font:bold 14px monospace}
+dialog h2{margin-top:10px}
+dialog p{line-height:1.75;color:#e0edff;word-break:keep-all}
+dialog a{display:inline-block;color:#142440;background:#ffc344;padding:12px 16px;border-radius:8px;font-weight:bold}
+[hidden]{display:none!important}
+#close{position:absolute;right:10px;top:8px;width:40px;font-size:28px}
+#portrait{width:105px;display:block;margin-bottom:19px;border-radius:16px}
+@media(max-width:740px){
+ header{padding:10px 4%}.brand{font-size:17px;gap:7px}.brand img{width:34px}.tools{gap:5px;font-size:12px}.tools button,.github{padding:0 7px;min-width:33px;height:34px}time{display:none}
+ .intro{top:6%}.intro h1{height:19vw}.intro b{font-size:11px}.intro strong{font-size:14px}.intro p{font-size:11px}
+ #projects button{padding:6px;font-size:11px}
+ #stack{grid-template-columns:repeat(3,1fr);gap:20px 4px}.head{margin:24px 0 12px}.head span,#stats,footer{font-size:11px}
+ .map{margin-top:-5%}#stats{max-width:40%}footer{font-size:10px}
+}
+@media(min-width:741px) and (max-width:1049px){.intro h1{height:10vw}.intro p{font-size:11px}#projects button{font-size:11px}}
+@media(max-width:740px){#stats{font-size:10px;max-width:52%}.intro b{letter-spacing:.08em}}
+@media(max-width:360px){#projects button{font-size:10px;padding:4px}.head h2{font-size:16px}.intro{top:4%}.intro h1{height:21vw}}
