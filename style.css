@@ -62,7 +62,7 @@ dialog a{display:inline-block;color:#142440;background:#ffc344;padding:12px 16px
 @media(max-width:740px){.intro b{letter-spacing:.08em}}
 @media(max-width:360px){#buildings a{font-size:10px;padding:4px}.head h2{font-size:16px}.intro{top:4%}.intro h1{height:21vw}}
 
-#buildings a:nth-child(2){background:#65f0d5;color:#071934;border-color:white}#buildings a:nth-child(2) i{color:#104e59}#buildings a:nth-child(2)::after{border-top-color:#65f0d5}#buildings a:nth-child(2):hover{background:#ffcd44}#tools,#map{scroll-margin-top:22px}
+#buildings a:nth-child(2){padding:.4em .55em;background:#ffae59;color:#071934;border-color:white}#buildings a:nth-child(2) i{color:#653311}#buildings a:nth-child(2)::after{display:none}#buildings a:nth-child(2):hover{background:#ffcd44}#tools,#map{scroll-margin-top:22px}
 
 #portrait.full-dog{width:min(210px,100%);max-height:36vh;object-fit:contain;margin:0 auto 20px;background:linear-gradient(#98d8ff,#d9f4ff);padding:10px}
 #speech{position:absolute;right:calc(100% + 5px);top:46%;transform:translateY(-50%);white-space:nowrap;background:#fffcf2;color:#102039;font:bold clamp(12px,1.05vw,18px)/1.4 system-ui,sans-serif;padding:.52em .85em;border:2px solid #102039;border-radius:13px;box-shadow:0 3px 0 #10203955;pointer-events:none}

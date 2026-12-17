@@ -26,10 +26,10 @@ function button(parent,content,click){
 const pins=[...document.querySelectorAll('#buildings a')]
 tools.forEach((n,i)=>button('#stack','<img alt="" src="img/'+n+'.png">'+n,()=>show('TOOLBOX / 0'+(i+1),n,detail[i]+'입니다.','img/'+n+'.png','https://'+links[i],'공식 사이트')))
 const dogButton=$('#dog'),speech=$('#speech')
-const lines=['안녕!', '같이 강 구경할래?', '노란 기차 봤어?', '민트색 건물은 RUTILE이야!']
+const lines=['안녕!', '같이 강 구경할래?', '노란 기차 봤어?', '여긴 RUTILE KOREA야!']
 let portraitURL
 dogButton.disabled=true
-dogButton.onclick=()=>show('HUMBLE25 / GUIDE','장풍이','강가에 앉아 물결을 구경하는 장풍이예요. 가운데 민트색 간판이 달린 건물을 누르면 RUTILE 홈페이지가 열려요.',portraitURL)
+dogButton.onclick=()=>show('HUMBLE25 / GUIDE','장풍이','강가에 앉아 물결을 구경하는 장풍이예요. 가운데 주황색 로고가 있는 건물을 누르면 RUTILE KOREA 홈페이지가 열려요.',portraitURL)
 let data=await (await fetch('fallback.json')).json()
 function rect(x,y,w,h,c){ctx.fillStyle=c;ctx.fillRect(x,y,w,h)}
 function ellipse(x,y,w,h,c){ctx.beginPath();ctx.ellipse(x,y,w,h,0,0,Math.PI*2);ctx.fillStyle=c;ctx.fill()}
@@ -69,9 +69,81 @@ function building(x,y,w,c,trim,cols,idx=-1){
  let sy=y+41
  brick(x+8,sy,w-16,40,'#152646',0,4)
  ctx.fillStyle=['#ffb637','#62f4d8','#ffe489'][idx];ctx.font='bold 24px monospace';ctx.textAlign='center'
- if(idx===2){for(let j=0;j<4;j++)brick(x+w/2-28+j*15,sy+33-6*(j+1),11,6*(j+1),'#ffca48',1,4)}else ctx.fillText(idx?'RUTILE':'</>',x+w/2,sy+28)
+ if(idx===2){for(let j=0;j<4;j++)brick(x+w/2-28+j*15,sy+33-6*(j+1),11,6*(j+1),'#ffca48',1,4)}else ctx.fillText('</>',x+w/2,sy+28)
  for(let k=0;k<cols;k++)brick(x+k*w/cols,bottom-35,w/cols,13,k%2?'#fff1cf':trim,0,11)
  }
+}
+// Official mark from https://rutile.co.kr/rutile-mark.png
+const mark=new Image()
+mark.src='img/rutile-mark.png'
+mark.decode().then(refresh).catch(()=>{})
+function rutileTower(cx){
+ const top=ground-(small?443:H===822?358:303),base=ground-75
+ const width=small?190:238,x=cx-width/2-6,h=base-top
+ const pin=pins[1]
+ pin.style.left=(small?cx:x+width+10)/W*100+'%'
+ pin.style.top=(top+(small?-23:3))/H*100+'%'
+ pin.area=[x,top-16,x+width+20,base]
+ ctx.save()
+ ctx.translate(x,top)
+ const stone=night?'#859bb9':'#e3eff3',rim=night?'#89eaff':'#fcffff'
+ const orange=night?'#ffad43':'#ed690e',steel=night?'#172949':'#16445c'
+ // Glass curtain wall with river reflections and recessed office lights.
+ function glass(l,y,w,b,cols,rows){
+  brick(l,y,w,b-y,steel,0,20)
+  const sky=ctx.createLinearGradient(0,y,0,b)
+  sky.addColorStop(0,night?'#345392':'#309bc7')
+  sky.addColorStop(.55,night?'#172e58':'#9ee6f4')
+  sky.addColorStop(1,night?'#0b1b36':'#26779d')
+  rect(l,y,w,b-y,sky)
+  const u=w/cols,v=(b-y)/rows
+  for(let j=0;j<rows;j++){
+   let a=y+j*v
+   for(let i=0;i<cols;i++){
+    const r=rng(i+31*j+l),p=l+i*u
+    rect(p,a,u,v,night&&r>.57?(r>.83?'#fff1b7':'#ffbd60'):r>.5?'#14386038':'#ffffff15')
+    rect(p,a+v-6,u,6,'#0c2c4c55')
+    poly('#ffffff20',p,a,p+u,a,p,a+v*.63)
+   }
+   rect(l,a,w,3,steel)
+   rect(l,a+3,w,1,'#ffffff8c')
+   for(let i=0;i<3;i++)poly('#5586ab',l+w+i*6,a-i*3.5,l+w+i*6+5,a-i*3.5-3,l+w+i*6+5,a+v-i*3.5-7,l+w+i*6,a+v-i*3.5-4)
+  }
+  for(let i=0;i<=cols;i++){
+   rect(l+i*u-2,y,4,b-y,steel)
+   rect(l+i*u-2,y,1.5,b-y,rim)
+  }
+ }
+ glass(0,55,width,h,small?10:12,Math.round((h-55)/26))
+ // Projecting white crown and vertical fins.
+ brick(-4,0,width+8,61,'#f7fcff',0,20)
+ brick(-4,-3,width+8,6,stone,10,20)
+ rect(-4,58,width+8,4,orange)
+ if(mark.naturalWidth)ctx.drawImage(mark,12,12,54,38)
+ ctx.fillStyle='#142d43';ctx.textAlign='center'
+ const center=(width+53)/2
+ ctx.font='900 31px Arial,sans-serif'
+ ctx.fillText('RUTILE',center,32,width-87)
+ ctx.font='bold 18px Arial,sans-serif'
+ ctx.fillText('K O R E A',center,52,width-87)
+ for(const p of [0,width-9])brick(p,62,9,h-62,stone,0,4)
+ // Staggered planted terraces and the double-height lobby.
+ function terrace(l,y,w){
+  for(let i=3;i<w-12;i+=14){
+   const size=7+Math.round(8*rng(i))
+   brick(l+i,y-size,13,size,i%3?'#189171':'#37bc88',1,6)
+  }
+  brick(l-3,y,w+6,10,stone,0,12)
+  rect(l-3,y+7,w+6,3,orange)
+ }
+ terrace(0,Math.round(h*.46),width*.42)
+ terrace(width*.62,Math.round(h*.64),width*.38)
+ glass(-7,h-48,width+14,h,10,1)
+ brick(-12,h-51,width+24,9,stone,12,17)
+ rect(-12,h-45,width+24,3,orange)
+ brick(width*.3,h-38,width*.4,38,steel,0,5)
+ for(let i=0;i<4;i++)rect(width*.3+4+i*(width*.4-4)/4,h-34,width*.1-5,34,night?'#ffdb8e':'#b9edfa')
+ ctx.restore()
 }
 function logo(){
  const q=(small?.79:.407)*W/47
@@ -125,7 +197,8 @@ function paint(){
  }
  let centers=small?[.17,.49,.81]:[.216,.49,.738]
  centers.forEach((f,i)=>{
- let w=small?158:[142,168,140][i],y=ground-[286,239,309][i]
+ if(i===1)return rutileTower(W*f)
+ let w=small?158:i===0?142:140,y=ground-(i===0?286:309)
  building(W*f-w/2-6,y,w,['#e85843','#127c88','#684dbe'][i],['#ffc039','#62ebe0','#ff93b5'][i],6,i)
  })
  for(let i=0;i<14;i++){let x=i*W/13;if(centers.every(f=>Math.abs(f*W-x)>80))tree(x,ground-63,.76+.46*rng(i))}
