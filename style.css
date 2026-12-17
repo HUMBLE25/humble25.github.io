@@ -40,7 +40,6 @@ h2{margin:0;font-size:clamp(20px,2vw,32px)}
 #stack button{font-weight:bold;font-size:clamp(14px,1.35vw,20px)}
 #stack button:hover img,#stack button:focus-visible img{transform:translateY(-8px) rotate(-6deg)}
 .map{display:block;width:100%;margin-top:-7%;clip-path:inset(31% 0 0)}
-#growth{color:#a9bbd5;line-height:1.7;font-size:14px}
 footer{border-top:1px solid #2a3950;margin-top:36px;padding:24px 0}
 footer a,#stats{color:#75e4ca}
 dialog{color:white;background:#12233e;border:1px solid #48607f;border-radius:18px;padding:38px;width:min(440px,92%);box-shadow:0 20px 80px #06132688}

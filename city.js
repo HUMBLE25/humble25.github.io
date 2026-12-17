@@ -28,7 +28,6 @@ $('#dog').onclick=()=>show('BRICK CITY / GUIDE','장풍이','도시를 산책하
 let data=await (await fetch('fallback.json')).json()
 function status(){
  $('#stats').textContent=data.total.toLocaleString('en-US')+' CONTRIBUTIONS ↗'
- $('#growth').textContent=data.date+' 기준 · 뒷줄의 건물 한 채는 한 주를 나타냅니다. 기여가 많을수록 더 높이 쌓입니다.'
 }
 $('#stats').onclick=()=>show('GITHUB / '+data.date,'기여 '+data.total.toLocaleString('en-US')+'건','최근 1년간 공개 활동과 익명으로 집계된 비공개 활동을 합산했습니다. 이번 주에는 '+data.weeks.at(-1)+'건을 쌓았습니다.',null,user,'GitHub 프로필')
 function rect(x,y,w,h,c){ctx.fillStyle=c;ctx.fillRect(x,y,w,h)}
