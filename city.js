@@ -1,7 +1,6 @@
 const $=s=>document.querySelector(s)
 const root=$('#town'), canvas=$('canvas'), bg=document.createElement('canvas')
 let ctx, W,H,ground,small,night,manual=false,paused=false,t=0,prev=0
-const user='https://github.com/HUMBLE25'
 const raw='https://raw.githubusercontent.com/HUMBLE25/HUMBLE25/main/assets/'
 const tools=['Rust','Python','TypeScript','React','Docker','PostgreSQL']
 const detail=['메모리 안전성과 성능을 함께 다루는 시스템 프로그래밍 언어','데이터 분석과 자동화에 사용하는 프로그래밍 언어','JavaScript에 정적 타입을 더한 언어','컴포넌트로 사용자 인터페이스를 만드는 라이브러리','애플리케이션과 실행 환경을 컨테이너로 패키징하는 도구','트랜잭션과 복잡한 쿼리를 지원하는 관계형 데이터베이스']
@@ -26,10 +25,6 @@ const pins=[...document.querySelectorAll('#buildings a')]
 tools.forEach((n,i)=>button('#stack','<img alt="" src="img/'+n+'.png">'+n,()=>show('TOOLBOX / 0'+(i+1),n,detail[i]+'입니다.','img/'+n+'.png','https://'+links[i],'공식 사이트')))
 $('#dog').onclick=()=>show('BRICK CITY / GUIDE','장풍이','도시를 산책하는 장풍이예요. 가운데 민트색 간판이 달린 건물을 누르면 RUTILE 홈페이지가 열려요.','img/dog.jpg')
 let data=await (await fetch('fallback.json')).json()
-function status(){
- $('#stats').textContent=data.total.toLocaleString('en-US')+' CONTRIBUTIONS ↗'
-}
-$('#stats').onclick=()=>show('GITHUB / '+data.date,'기여 '+data.total.toLocaleString('en-US')+'건','최근 1년간 공개 활동과 익명으로 집계된 비공개 활동을 합산했습니다. 이번 주에는 '+data.weeks.at(-1)+'건을 쌓았습니다.',null,user,'GitHub 프로필')
 function rect(x,y,w,h,c){ctx.fillStyle=c;ctx.fillRect(x,y,w,h)}
 function ellipse(x,y,w,h,c){ctx.beginPath();ctx.ellipse(x,y,w,h,0,0,Math.PI*2);ctx.fillStyle=c;ctx.fill()}
 function poly(c,...pts){ctx.beginPath();for(let i=0;i<pts.length;i+=2)ctx.lineTo(pts[i],pts[i+1]);ctx.closePath();ctx.fillStyle=c;ctx.fill()}
@@ -193,14 +188,14 @@ function hit(e){
 canvas.onpointermove=e=>canvas.style.cursor=hit(e)?'pointer':'default'
 canvas.onclick=e=>hit(e)?.click()
 window.onresize=refresh
-status();clock();setInterval(clock,15000);requestAnimationFrame(draw)
+clock();setInterval(clock,15000);requestAnimationFrame(draw)
 async function sync(){
  try{
  let result=await fetch(raw+'city.json?hour='+Math.floor(Date.now()/3600000),{cache:'no-store'})
  if(!result.ok)return
  let next=await result.json()
  if((next.date>data.date||next.date===data.date&&next.total>=data.total)&&next.weeks.reduce((a,b)=>a+b,0)===next.total){
- data=next;status();refresh();$('.map').src=raw+'contributions.svg?date='+data.date+'-'+data.total
+ data=next;refresh();$('.map').src=raw+'contributions.svg?date='+data.date+'-'+data.total
  }
  }catch{ /* Keep the bundled snapshot when GitHub is unreachable. */ }
 }
