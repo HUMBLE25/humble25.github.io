@@ -132,8 +132,11 @@ function paint(){
 const letters=['1111111 0001000 0001000 0001000 1111111','1111110 0000001 0000001 0000001 1111110','1111111 0100000 0011000 0100000 1111111','1111111 1001001 1001001 1001001 0110110','1111111 0000001 0000001 0000001 0000001','1111111 1001001 1001001 1001001 1001001','1001111 1001001 1001001 1001001 1111001','1111001 1001001 1001001 1001001 1001111']
 // Reuse the portrait as a head sprite. Key out its sky-blue backdrop once.
 const head=document.createElement('canvas')
+let dogReady=false
+const body=new Image()
+body.src='img/jangpung-body.webp'
 const face=$('.brand img')
-face.decode().then(()=>{
+Promise.all([face.decode(),body.decode()]).then(()=>{
  head.width=head.height=512
  const c=head.getContext('2d')
  c.drawImage(face,0,0,512,512)
@@ -143,30 +146,24 @@ face.decode().then(()=>{
   if(p[i+2]>115 && p[i+1]-p[i]>12)p[i+3]=255*Math.min(1,Math.max(0,(60-blue)/33))
  }
  c.putImageData(pixels,0,0)
+ dogReady=true
  if(paused)draw(performance.now())
 }).catch(()=>{})
 function dog(x,y,k){
+ if(!dogReady)return
  ctx.save()
  ctx.translate(x,y);ctx.scale(k,k)
- const fur='#191b24'
- ellipse(0,0,37,5,'#12203966')
- brick(-32,-16,60,15,fur,0,5)
- brick(-24,-41,44,36,fur,0,6)
- brick(-10,-32,17,18,'#d6c7b5',0,4)
- for(const leg of [-19,6]){
-  brick(leg,-26,12,23,'#252631',0,4)
-  brick(leg-2,-7,15,7,'#c7b9a9',2,4)
- }
- brick(-23,-40,43,8,'#dc3431',0,5)
- rect(-6,-33,12,7,'#ff5348');rect(-3,-26,6,3,'#ff5348')
+ ellipse(0,-2,38,6,'#12203966')
+ ctx.imageSmoothingEnabled=true
+ ctx.imageSmoothingQuality='high'
+ ctx.drawImage(body,-43,-82,88,88)
  // Pivot at the collar. The original portrait already leans clockwise.
  const phase=t%9
  const tilt=.38*Math.exp(-(((phase-2.3)/1.2)**4))-.26*Math.exp(-(((phase-6.5)/1.05)**4))
- ctx.translate(0,-40)
+ ctx.translate(0,-59)
  ctx.rotate(tilt)
- ctx.translate(0,-34+1.6*Math.sin(t*1.6))
+ ctx.translate(0,-37+1.6*Math.sin(t*1.6))
  ctx.rotate(-.38)
- ctx.imageSmoothingEnabled=true
  ctx.drawImage(head,-56,-52,112,112)
  ctx.restore()
 }
@@ -185,7 +182,7 @@ function draw(now){
  for(let i=0;i<18;i++)rect((i*W/18+t*35)%W,ground+19+i%5*8,22,3,i%4?'#84deeb':'#ffce64')
  const k=small?1.18:1,dx=W*.67
  dog(dx,ground+3,k)
- Object.assign($('#dog').style,{left:dx/W*100+'%',top:(ground-55*k)/H*100+'%',width:118*k/W*100+'%',height:125*k/H*100+'%'})
+ Object.assign($('#dog').style,{left:dx/W*100+'%',top:(ground-67*k)/H*100+'%',width:118*k/W*100+'%',height:143*k/H*100+'%'})
  if(!paused)requestAnimationFrame(draw)
 }
 function refresh(){paint();if(paused)draw(performance.now())}
